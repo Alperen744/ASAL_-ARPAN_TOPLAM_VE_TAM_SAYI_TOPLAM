@@ -1,0 +1,46 @@
+ System.out.println("bir tam sayı giriniz:");
+        Scanner input=new Scanner(System.in);
+        int N=input.nextInt();
+        int temp=N;
+        int toplam_basamak = 0;
+        int toplam_asal=0;
+        while(temp>0){
+            int bas=temp%10;
+            temp=temp/10;
+            toplam_basamak +=bas;
+        }
+        System.out.println("basamağın rakamları toplamı: "+toplam_basamak);
+        System.out.print("asal çarpanları: ");
+        if(N%2==0){
+            toplam_asal=2;
+            System.out.print(2+" ");
+            while(N%2==0){
+                N/=2;
+            }
+        }
+        
+        for(int i=3;i*i<=N;i+=2){
+            if(N%i==0){
+                toplam_asal+=i;
+                System.out.print(i+" ");
+            }
+            while(N%i==0){
+                N/=i;
+            }
+        }
+       
+        if(N>1){
+           
+            toplam_asal+=N;
+            System.out.println(N);
+        }
+        
+        
+        System.out.println("asal sayıların toplamı:"+toplam_asal);
+        if(toplam_asal==toplam_basamak){
+            System.out.println("Bu doğal sayı bir smith sayıdır");
+        }
+        else{
+            System.out.println("Bu doğal sayı bir smith sayı değildir ");
+        }
+        
